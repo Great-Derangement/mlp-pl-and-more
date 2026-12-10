@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171820">
-  <meta name="description" content="Архив powerscaling-материалов, разборов, терминов и системы тирирования ACF.">
-  <title>Archive — Powerscaling Research</title>
+  <meta name="description" content="MLP:FiM — powerscaling.">
+  <title>MLP:FiM ПЛ</title>
   <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/css/main.css">
 </head>
@@ -13,14 +13,13 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#/" aria-label="На главную">
-        <span class="brand-mark">A</span>
-        <span class="brand-copy"><strong>ARCHIVE</strong><small>POWERSCALING RESEARCH</small></span>
+        <span class="brand-mark">M</span>
+        <span class="brand-copy"><strong>MLP:FiM ПЛ</strong></span>
       </a>
       <nav class="top-nav" aria-label="Основная навигация">
         <a href="#/section/powerscaling">ПЛ</a>
-        <a href="#/section/debunks">Днища</a>
-        <a href="#/section/terms">Термины</a>
-        <a href="#/section/tiers">Тиры ACF</a>
+        <a href="#/section/debunks">Днищи</a>
+        <a href="#/section/terms-tiers">Термины и тиры ACFW</a>
       </nav>
       <div class="top-actions">
         <button class="icon-button" id="search-open" type="button" aria-label="Открыть поиск" title="Поиск">⌕</button>
@@ -31,31 +30,25 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="#/section/powerscaling">ПЛ</a>
-      <a href="#/section/debunks">Днища</a>
-      <a href="#/section/terms">Термины</a>
-      <a href="#/section/tiers">Тиры ACF</a>
+      <a href="#/section/debunks">Днищи</a>
+      <a href="#/section/terms-tiers">Термины и тиры ACFW</a>
     </div>
 
     <main id="app" class="main-content" tabindex="-1">
       <div class="loading-state"><span class="loading-dot"></span>Загрузка архива…</div>
     </main>
 
-    <footer class="site-footer">
-      <span>ARCHIVE <span class="footer-separator">/</span> Независимый исследовательский проект</span>
-      <span>Материалы и источники добавляются авторами архива.</span>
-    </footer>
   </div>
 
   <div class="search-layer" id="search-layer" hidden>
     <div class="search-backdrop" data-close-search></div>
     <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
       <div class="search-heading">
-        <div><p class="eyebrow">ПОИСК ПО АРХИВУ</p><h2 id="search-title">Найти материал</h2></div>
+        <div><h2 id="search-title">Поиск</h2></div>
         <button class="icon-button" id="search-close" type="button" aria-label="Закрыть поиск">×</button>
       </div>
       <label class="search-field"><span>⌕</span><input id="search-input" type="search" placeholder="Персонаж, термин, статья…" autocomplete="off"></label>
-      <div id="search-results" class="search-results"><p class="muted small">Начни вводить запрос.</p></div>
-      <p class="search-hint">Нажми Enter или выбери результат. Поиск работает по названиям и описаниям материалов.</p>
+      <div id="search-results" class="search-results"></div>
     </section>
   </div>
 

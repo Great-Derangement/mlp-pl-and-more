@@ -1,63 +1,78 @@
 {
-  "siteTitle": "Powerscaling Research Archive",
+  "siteTitle": "MLP:FiM ПЛ",
   "sections": [
     {
       "id": "powerscaling",
       "title": "ПЛ",
-      "subtitle": "Powerscaling",
-      "description": "Профили персонажей, космологии, способности и аргументация по отдельным произведениям.",
       "icon": "✦",
       "kind": "franchises",
       "items": [
         {
           "id": "mlp",
           "title": "My Little Pony",
-          "description": "Основное направление архива: персонажи, космология и связанные материалы.",
           "categories": [
-            {"id":"characters","title":"Персонажи","description":"Профили, характеристики, способности и скейлы персонажей."},
-            {"id":"cosmology","title":"Космология","description":"Структура миров, пространств, временных линий и других космологических объектов."},
-            {"id":"abilities","title":"Способности","description":"Способности, механики и отдельные взаимодействия."},
-            {"id":"other","title":"Прочие материалы","description":"Материалы, которые не относятся к предыдущим категориям."}
+            {
+              "id": "characters",
+              "title": "Персонажи"
+            },
+            {
+              "id": "cosmology",
+              "title": "Космология"
+            },
+            {
+              "id": "abilities",
+              "title": "Способности"
+            },
+            {
+              "id": "other",
+              "title": "Прочее"
+            }
           ]
         }
-      ],
-      "futureNote": "Другие вселенные можно добавить сюда отдельными карточками — структура категорий у них будет такой же."
+      ]
     },
     {
       "id": "debunks",
-      "title": "Днища",
-      "subtitle": "Разборы и опровержения",
-      "description": "Критический разбор чужих скейлов, аргументов и сравнений. Раздел не привязан к одной франшизе.",
+      "title": "Днищи",
       "icon": "⌁",
       "kind": "collections",
       "items": [
-        {"id":"scaling-debunks","title":"Опровержения скейлов","description":"Разбор отдельных скейлов и их аргументации."},
-        {"id":"comparisons","title":"Сравнения","description":"Разборы сравнений персонажей и вселенных."},
-        {"id":"argument-reviews","title":"Разборы аргументов","description":"Отдельные спорные утверждения, ошибки и логические переходы."}
+        {
+          "id": "scaling-debunks",
+          "title": "Опровержения скейлов"
+        },
+        {
+          "id": "comparisons",
+          "title": "Сравнения"
+        },
+        {
+          "id": "argument-reviews",
+          "title": "Разборы аргументов"
+        }
       ]
     },
     {
-      "id": "terms",
-      "title": "Термины",
-      "subtitle": "Справочник понятий",
-      "description": "Определения и разбор терминов. Статьи могут содержать скриншоты источников ACF Wiki и пояснения к ним.",
+      "id": "terms-tiers",
+      "title": "Термины и тиры ACFW",
       "icon": "≋",
       "kind": "article-collection",
       "items": [
-        {"id":"general-terms","title":"Общие термины","description":"Базовые понятия и определения."},
-        {"id":"cosmology-terms","title":"Космологические термины","description":"Понятия, используемые при анализе космологии."}
-      ]
-    },
-    {
-      "id": "tiers",
-      "title": "Тиры ACF",
-      "subtitle": "Система классификации",
-      "description": "Раздел с уровнями, критериями и пояснениями по системе ACF. Скриншоты источника размещаются непосредственно в статьях.",
-      "icon": "▤",
-      "kind": "article-collection",
-      "items": [
-        {"id":"tier-system","title":"Система тирирования","description":"Общее устройство системы и связанные правила."},
-        {"id":"tier-criteria","title":"Критерии и уровни","description":"Материалы по конкретным критериям и уровням."}
+        {
+          "id": "general-terms",
+          "title": "Общие термины"
+        },
+        {
+          "id": "cosmology-terms",
+          "title": "Космологические термины"
+        },
+        {
+          "id": "tier-system",
+          "title": "Система тирирования"
+        },
+        {
+          "id": "tier-criteria",
+          "title": "Критерии и уровни"
+        }
       ]
     }
   ]

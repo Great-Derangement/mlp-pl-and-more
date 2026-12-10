@@ -28,7 +28,9 @@ function inlineText(value = '') {
 }
 
 function getSection(id) {
-  return state.navigation.sections.find(section => section.id === id);
+  const aliases = { terms: 'terms-tiers', tiers: 'terms-tiers' };
+  const targetId = aliases[id] || id;
+  return state.navigation.sections.find(section => section.id === targetId);
 }
 
 function findCategory(section, id) {
@@ -48,7 +50,7 @@ function parseRoute() {
 }
 
 function setTitle(title) {
-  document.title = `${title} — Archive`;
+  document.title = `${title} — MLP:FiM ПЛ`;
 }
 
 function breadcrumb(items) {
@@ -58,43 +60,35 @@ function breadcrumb(items) {
   }).join('')}</nav>`;
 }
 
-function emptyState(title, text, path) {
-  return `<div class="empty-state"><div class="empty-symbol">＋</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p><span class="empty-path">${escapeHtml(path)}</span></div>`;
+function emptyState(message) {
+  return `<div class="empty-state"><p>${escapeHtml(message)}</p></div>`;
 }
 
-function navCard({ title, description, href, icon = '✦', meta = '' }) {
+function navCard({ title, href, icon = '✦' }) {
   return `<a class="nav-card" href="#${escapeHtml(href)}">
     <div class="nav-card-top"><span class="nav-card-icon">${escapeHtml(icon)}</span><span class="card-arrow">↗</span></div>
-    <div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description || '')}</p>${meta ? `<span class="card-count">${escapeHtml(meta)}</span>` : ''}</div>
+    <h3>${escapeHtml(title)}</h3>
   </a>`;
 }
 
-function listCard({ title, description, href, count, demo }) {
-  return `<a class="list-card" href="#${escapeHtml(href)}"><div><h3>${escapeHtml(title)} ${demo ? '<span class="demo-label">DEMO</span>' : ''}</h3><p>${escapeHtml(description || '')}</p></div><div class="list-card-arrow">${count ? `<span class="card-count">${count}</span>` : '↗'}</div></a>`;
+function listCard({ title, href, count, demo }) {
+  return `<a class="list-card" href="#${escapeHtml(href)}"><h3>${escapeHtml(title)} ${demo ? '<span class="demo-label">DEMO</span>' : ''}</h3><div class="list-card-arrow">${count ? `<span class="card-count">${count}</span>` : '↗'}</div></a>`;
 }
 
 function renderHome() {
-  setTitle('Главная');
+  setTitle('MLP:FiM ПЛ');
   const cards = state.navigation.sections.map(section => navCard({
     title: section.title,
-    description: section.description,
     href: `/section/${section.id}`,
-    icon: section.icon,
-    meta: section.subtitle || ''
+    icon: section.icon
   })).join('');
   app.innerHTML = `
     <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">INDEPENDENT RESEARCH ARCHIVE</p>
-        <h1>Архив<br>powerscaling-исследований</h1>
-        <p class="hero-description">Структурированная база скейлов, опровержений, терминов и материалов по системе ACF. Источники и аргументация собраны в отдельных статьях.</p>
-        <div class="hero-meta"><span class="pill">ACF FRAMEWORK</span><span class="pill">SCAN-BASED ARTICLES</span><span class="pill">CROSS-REFERENCES</span></div>
-      </div>
+      <div class="hero-content"><h1>MLP:FiM ПЛ</h1></div>
       <div class="hero-orbit" aria-hidden="true">✳</div>
     </section>
-    <div class="section-heading"><div><h2>Основные разделы</h2><p>Выбери направление архива</p></div></div>
-    <section class="card-grid">${cards}</section>
-    <div class="home-note"><strong>О проекте.</strong> Архив независимый: каждую статью можно дополнять, обновлять и связывать с другими материалами. Сами разделы не содержат заранее заданных выводов.</div>`;
+    <div class="section-heading"><h2>Разделы</h2></div>
+    <section class="card-grid">${cards}</section>`;
 }
 
 function renderSection(sectionId) {
@@ -104,16 +98,15 @@ function renderSection(sectionId) {
   const crumbs = breadcrumb([{ label: 'Главная', href: '/' }, { label: section.title }]);
   let itemsHtml = '';
   if (section.kind === 'franchises') {
-    itemsHtml = section.items.map(item => navCard({ title: item.title, description: item.description, href: `/franchise/${item.id}`, icon: '✧', meta: `${item.categories.length} категории` })).join('');
+    itemsHtml = section.items.map(item => navCard({ title: item.title, href: `/franchise/${item.id}`, icon: '✧' })).join('');
   } else {
     itemsHtml = section.items.map(item => {
       const count = state.articleIndex.filter(article => article.section === section.id && article.category === item.id).length;
-      return listCard({ title: item.title, description: item.description, href: `/category/${section.id}/${item.id}`, count: count ? `${count} материалов` : 'ПУСТО' });
+      return listCard({ title: item.title, href: `/category/${section.id}/${item.id}`, count: count ? `${count}` : '' });
     }).join('');
   }
-  app.innerHTML = `${crumbs}<header class="page-header"><p class="page-kicker">${escapeHtml(section.subtitle || 'ARCHIVE SECTION')}</p><h1>${escapeHtml(section.title)}</h1><p>${escapeHtml(section.description)}</p></header>
-    ${section.kind === 'franchises' ? `<section class="card-grid">${itemsHtml}</section>` : `<section class="content-list">${itemsHtml}</section>`}
-    ${section.futureNote ? `<div class="info-strip">${escapeHtml(section.futureNote)}</div>` : ''}`;
+  app.innerHTML = `${crumbs}<header class="page-header"><h1>${escapeHtml(section.title)}</h1></header>
+    ${section.kind === 'franchises' ? `<section class="card-grid">${itemsHtml}</section>` : `<section class="content-list">${itemsHtml}</section>`}`;
 }
 
 function renderFranchise(franchiseId) {
@@ -124,9 +117,9 @@ function renderFranchise(franchiseId) {
   const crumbs = breadcrumb([{ label: 'Главная', href: '/' }, { label: 'ПЛ', href: '/section/powerscaling' }, { label: franchise.title }]);
   const cards = franchise.categories.map(category => {
     const count = state.articleIndex.filter(article => article.section === 'powerscaling' && article.franchise === franchise.id && article.category === category.id).length;
-    return listCard({ title: category.title, description: category.description, href: `/category/powerscaling/${franchise.id}/${category.id}`, count: count ? `${count} материалов` : 'ПОКА ПУСТО' });
+    return listCard({ title: category.title, href: `/category/powerscaling/${franchise.id}/${category.id}`, count: count ? `${count}` : '' });
   }).join('');
-  app.innerHTML = `${crumbs}<header class="page-header"><p class="page-kicker">POWERSCALING / UNIVERSE</p><h1>${escapeHtml(franchise.title)}</h1><p>${escapeHtml(franchise.description)}</p></header><section class="content-list">${cards}</section>`;
+  app.innerHTML = `${crumbs}<header class="page-header"><h1>${escapeHtml(franchise.title)}</h1></header><section class="content-list">${cards}</section>`;
 }
 
 function getCategoryFromRoute(route) {
@@ -151,9 +144,9 @@ function renderCategory(route) {
   crumbs.push({ label: category.title });
   const docsHtml = docs.length
     ? docs.map(doc => listCard({ title: doc.title, description: doc.description, href: `/article/${doc.id}`, demo: doc.demo })).join('')
-    : emptyState('Материалов пока нет', 'Этот подраздел уже создан, но пока пуст. Когда добавишь статью, она автоматически появится здесь — вручную обновлять список не потребуется.', `data/articles/index.json → category: "${category.id}"`);
+    : emptyState('Материалов пока нет');
   setTitle(category.title);
-  app.innerHTML = `${breadcrumb(crumbs)}<header class="page-header"><p class="page-kicker">${escapeHtml(section.title)}${franchise ? ` / ${escapeHtml(franchise.title)}` : ''}</p><h1>${escapeHtml(category.title)}</h1><p>${escapeHtml(category.description || '')}</p></header><section class="content-list">${docsHtml}</section>`;
+  app.innerHTML = `${breadcrumb(crumbs)}<header class="page-header"><h1>${escapeHtml(category.title)}</h1></header><section class="content-list">${docsHtml}</section>`;
 }
 
 function renderBlock(block) {
@@ -167,7 +160,7 @@ function renderBlock(block) {
     const imageSrc = typeof block.src === 'string' && block.src.trim() && !block.src.trim().startsWith('javascript:') ? block.src.trim() : '';
     const media = imageSrc
       ? `<img class="scan-image" src="${escapeHtml(imageSrc)}" alt="${escapeHtml(block.alt || 'Скан источника')}" data-lightbox="${escapeHtml(imageSrc)}" data-caption="${escapeHtml(block.caption || '')}" loading="lazy">`
-      : `<div class="scan-placeholder"><div class="scan-placeholder-symbol">▧</div><strong>Место для скриншота</strong><span>Добавь изображение в assets/scans/ и укажи его путь в поле <code>src</code> этой статьи.</span></div>`;
+      : `<div class="scan-placeholder"><div class="scan-placeholder-symbol">▧</div><strong>Скан отсутствует</strong></div>`;
     return `<section class="article-block" id="${escapeHtml(block.id || '')}"><figure class="scan-figure">${media}<figcaption class="scan-caption">${escapeHtml(block.caption || '')}</figcaption>${block.source ? `<div class="scan-source">${escapeHtml(block.source)}</div>` : ''}</figure></section>`;
   }
   if (block.type === 'callout') {
@@ -219,7 +212,7 @@ async function renderArticle(articleId) {
 
 function renderNotFound() {
   setTitle('Не найдено');
-  app.innerHTML = `${breadcrumb([{ label: 'Главная', href: '/' }, { label: 'Не найдено' }])}${emptyState('Страница не найдена', 'Возможно, ссылка устарела или такой материал ещё не добавлен.', 'Перейти на главную →')}`;
+  app.innerHTML = `${breadcrumb([{ label: 'Главная', href: '/' }, { label: 'Не найдено' }])}${emptyState('Страница не найдена')}`;
 }
 
 async function renderRoute() {
@@ -234,7 +227,7 @@ async function renderRoute() {
     else renderNotFound();
   } catch (error) {
     console.error(error);
-    app.innerHTML = `${emptyState('Не удалось открыть материал', 'Проверь JSON-файл статьи и путь к нему в data/articles/index.json.', 'data/articles/')}`;
+    app.innerHTML = `${emptyState('Не удалось открыть материал')}`;
   }
   app.focus({ preventScroll: true });
 }
@@ -258,11 +251,11 @@ function buildSearchItems() {
 function showSearchResults(query) {
   const normalized = query.trim().toLocaleLowerCase('ru');
   if (!normalized) {
-    searchResults.innerHTML = '<p class="muted small">Начни вводить запрос.</p>';
+    searchResults.innerHTML = '';
     return;
   }
   const matches = state.searchItems.filter(item => `${item.title} ${item.description || ''}`.toLocaleLowerCase('ru').includes(normalized)).slice(0, 12);
-  searchResults.innerHTML = matches.length ? matches.map(item => `<a class="search-result" href="#${escapeHtml(item.href)}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.type)} · ${escapeHtml(item.description || '')}</span></a>`).join('') : '<p class="muted small">Ничего не найдено.</p>';
+  searchResults.innerHTML = matches.length ? matches.map(item => `<a class="search-result" href="#${escapeHtml(item.href)}"><strong>${escapeHtml(item.title)}</strong></a>`).join('') : '<p class="muted small">Ничего не найдено.</p>';
 }
 
 function openSearch() {
@@ -331,7 +324,7 @@ async function init() {
     await renderRoute();
   } catch (error) {
     console.error(error);
-    app.innerHTML = `<div class="empty-state"><div class="empty-symbol">!</div><h3>Архив не загрузился</h3><p>Открой сайт через GitHub Pages или локальный веб-сервер. При открытии index.html напрямую через file:// браузер может блокировать загрузку JSON-файлов.</p></div>`;
+    app.innerHTML = `${emptyState('Не удалось загрузить материалы')}`;
   }
 }
 
