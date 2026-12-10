@@ -1,0 +1,13 @@
+[
+  {
+    "id": "demo-cosmology",
+    "title": "Демонстрационная статья: как устроен материал",
+    "description": "Тестовая страница для проверки скана, пояснения, содержания и внутренних ссылок.",
+    "section": "powerscaling",
+    "franchise": "mlp",
+    "category": "cosmology",
+    "file": "./data/articles/demo-cosmology.json",
+    "tags": ["демо", "космология", "пример"],
+    "demo": true
+  }
+]
