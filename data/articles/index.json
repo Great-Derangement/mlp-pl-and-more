@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "general-definitions",
+    "title": "Общие определения",
+    "description": "Определения УС, альтернативные критерии, потенциальные уровни и обозначение «+» (текст ACF).",
+    "section": "terms-tiers",
+    "category": "general-terms",
+    "file": "./data/articles/general-definitions.json",
+    "tags": [
+      "acf",
+      "термины",
+      "определения"
+    ],
+    "demo": false
+  },
+  {
+    "id": "tier-system",
+    "title": "Тир система",
+    "description": "Список уровней 10–1, классы, подуровни и пояснения (текст ACF).",
+    "section": "terms-tiers",
+    "category": "tier-system",
+    "file": "./data/articles/tier-system.json",
+    "tags": [
+      "acf",
+      "тиры",
+      "уровни сил"
+    ],
+    "demo": false
+  }
+]
