@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171820">
+  <meta name="theme-color" content="#101315">
   <meta name="description" content="MLP:FiM — powerscaling.">
   <title>MLP:FiM ПЛ</title>
   <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap&subset=cyrillic">
   <link rel="stylesheet" href="./assets/css/main.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#/" aria-label="На главную">
-        <span class="brand-mark">M</span>
-        <span class="brand-copy"><strong>MLP:FiM ПЛ</strong></span>
+      <a class="brand" href="#/" aria-label="На главную">MLP:FiM ПЛ
       </a>
       <nav class="top-nav" aria-label="Основная навигация">
         <a href="#/section/powerscaling">ПЛ</a>
@@ -22,9 +23,9 @@
         <a href="#/section/terms-tiers">Термины и тиры ACFW</a>
       </nav>
       <div class="top-actions">
-        <button class="icon-button" id="search-open" type="button" aria-label="Открыть поиск" title="Поиск">⌕</button>
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">☼</button>
-        <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" title="Меню">☰</button>
+        <button class="icon-button" id="search-open" type="button" aria-label="Открыть поиск" title="Поиск">Поиск</button>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">Тема</button>
+        <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" title="Меню">Меню</button>
       </div>
     </header>
 
@@ -47,7 +48,7 @@
         <div><h2 id="search-title">Поиск</h2></div>
         <button class="icon-button" id="search-close" type="button" aria-label="Закрыть поиск">×</button>
       </div>
-      <label class="search-field"><span>⌕</span><input id="search-input" type="search" placeholder="Персонаж, термин, статья…" autocomplete="off"></label>
+      <label class="search-field"><span></span><input id="search-input" type="search" placeholder="Персонаж, термин, статья…" autocomplete="off"></label>
       <div id="search-results" class="search-results"></div>
     </section>
   </div>

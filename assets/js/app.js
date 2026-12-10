@@ -64,31 +64,35 @@ function emptyState(message) {
   return `<div class="empty-state"><p>${escapeHtml(message)}</p></div>`;
 }
 
-function navCard({ title, href, icon = '✦' }) {
-  return `<a class="nav-card" href="#${escapeHtml(href)}">
-    <div class="nav-card-top"><span class="nav-card-icon">${escapeHtml(icon)}</span><span class="card-arrow">↗</span></div>
-    <h3>${escapeHtml(title)}</h3>
-  </a>`;
+function navCard({ title, href }) {
+  return `<a class="nav-card" href="#${escapeHtml(href)}"><h3>${escapeHtml(title)}</h3></a>`;
 }
 
-function listCard({ title, href, count, demo }) {
-  return `<a class="list-card" href="#${escapeHtml(href)}"><h3>${escapeHtml(title)} ${demo ? '<span class="demo-label">DEMO</span>' : ''}</h3><div class="list-card-arrow">${count ? `<span class="card-count">${count}</span>` : '↗'}</div></a>`;
+function listCard({ title, href, count, demo, description }) {
+  return `<a class="list-card" href="#${escapeHtml(href)}"><h3>${escapeHtml(title)}${demo ? ' <span class="demo-label">демо</span>' : ''}</h3>${count ? `<span class="card-count">${count}</span>` : ''}${description ? `<p>${escapeHtml(description)}</p>` : ''}</a>`;
+}
+
+function sectionOfRoute(route) {
+  if (route.type === 'section' || route.type === 'category') return getSection(route.id)?.id || '';
+  if (route.type === 'franchise') return 'powerscaling';
+  if (route.type === 'article') return state.articleIndex.find(item => item.id === route.id)?.section || '';
+  return '';
 }
 
 function renderHome() {
   setTitle('MLP:FiM ПЛ');
-  const cards = state.navigation.sections.map(section => navCard({
-    title: section.title,
-    href: `/section/${section.id}`,
-    icon: section.icon
-  })).join('');
-  app.innerHTML = `
-    <section class="hero">
-      <div class="hero-content"><h1>MLP:FiM ПЛ</h1></div>
-      <div class="hero-orbit" aria-hidden="true">✳</div>
-    </section>
-    <div class="section-heading"><h2>Разделы</h2></div>
-    <section class="card-grid">${cards}</section>`;
+  const rows = state.navigation.sections.map(section => {
+    const links = section.kind === 'franchises'
+      ? section.items.flatMap(f => f.categories.map(c => ({ title: c.title, href: `/category/${section.id}/${f.id}/${c.id}` })))
+      : section.items.map(c => ({ title: c.title, href: `/category/${section.id}/${c.id}` }));
+    const count = state.articleIndex.filter(article => article.section === section.id).length;
+    return `<section class="index-row" data-sec="${escapeHtml(section.id)}">
+      <a class="index-title" href="#/section/${escapeHtml(section.id)}">${escapeHtml(section.title)}</a>
+      <div class="index-side"><span class="index-count">${count ? `Материалов: ${count}` : 'Материалов пока нет'}</span>
+      <ul>${links.map(link => `<li><a href="#${escapeHtml(link.href)}">${escapeHtml(link.title)}</a></li>`).join('')}</ul></div>
+    </section>`;
+  }).join('');
+  app.innerHTML = `<p class="lede">Пауэрскейлинг по My Little Pony: ПЛ персонажей со сканами, днищи чужих скейлов, термины и тиры ACFW.</p><div class="index">${rows}</div>`;
 }
 
 function renderSection(sectionId) {
@@ -199,8 +203,8 @@ async function renderArticle(articleId) {
   const blocks = (article.blocks || []).map(renderBlock).join('');
   const references = (article.references || []).length ? `<section class="references"><h2>Источники</h2><ol>${article.references.map(ref => `<li>${inlineText(ref)}</li>`).join('')}</ol></section>` : '';
   app.innerHTML = `${breadcrumb(crumbs)}<div class="article-layout"><article class="article-main">
-      <header class="article-header">${article.status ? `<span class="demo-label">${escapeHtml(article.status)}</span>` : ''}<h1>${escapeHtml(article.title)}</h1>${article.subtitle ? `<p class="article-subtitle">${escapeHtml(article.subtitle)}</p>` : ''}<div class="article-meta"><span>ОБНОВЛЕНО: ${escapeHtml(article.updated || 'НЕ УКАЗАНО')}</span><span>·</span><span>${escapeHtml(section?.title || meta.section)}</span></div></header>
-      ${article.intro ? `<div class="article-intro">${inlineText(article.intro)}</div>` : ''}${blocks}${references}<div class="article-end">КОНЕЦ МАТЕРИАЛА <span>·</span> ${escapeHtml(article.id)}</div>
+      <header class="article-header">${article.status ? `<span class="demo-label">${escapeHtml(article.status)}</span>` : ''}<h1>${escapeHtml(article.title)}</h1>${article.subtitle ? `<p class="article-subtitle">${escapeHtml(article.subtitle)}</p>` : ''}<div class="article-meta">${article.updated ? `Обновлено ${escapeHtml(article.updated)}` : ''}</div></header>
+      ${article.intro ? `<div class="article-intro">${inlineText(article.intro)}</div>` : ''}${blocks}${references}
     </article>${toc}</div>`;
   const route = parseRoute();
   if (route.anchor) {
@@ -218,6 +222,7 @@ function renderNotFound() {
 async function renderRoute() {
   mobileNav.hidden = true;
   const route = parseRoute();
+  document.body.dataset.sec = sectionOfRoute(route);
   try {
     if (route.type === 'home') renderHome();
     else if (route.type === 'section') renderSection(route.id);

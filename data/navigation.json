@@ -4,7 +4,6 @@
     {
       "id": "powerscaling",
       "title": "ПЛ",
-      "icon": "✦",
       "kind": "franchises",
       "items": [
         {
@@ -20,10 +19,6 @@
               "title": "Космология"
             },
             {
-              "id": "abilities",
-              "title": "Способности"
-            },
-            {
               "id": "other",
               "title": "Прочее"
             }
@@ -34,7 +29,6 @@
     {
       "id": "debunks",
       "title": "Днищи",
-      "icon": "⌁",
       "kind": "collections",
       "items": [
         {
@@ -44,17 +38,12 @@
         {
           "id": "comparisons",
           "title": "Сравнения"
-        },
-        {
-          "id": "argument-reviews",
-          "title": "Разборы аргументов"
         }
       ]
     },
     {
       "id": "terms-tiers",
       "title": "Термины и тиры ACFW",
-      "icon": "≋",
       "kind": "article-collection",
       "items": [
         {
