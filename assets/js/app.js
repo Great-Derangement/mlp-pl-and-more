@@ -92,7 +92,7 @@ function renderHome() {
       <div class="chips">${links.map(link => `<a class="chip" href="#${escapeHtml(link.href)}">${escapeHtml(link.title)}</a>`).join('')}</div>
     </section>`;
   }).join('');
-  app.innerHTML = `<h1 class="home-lede">Пауэрскейлинг по My Little Pony: ПЛ со сканами, днищи, термины и тиры ACFW</h1><div class="home-grid">${blocks}</div>`;
+  app.innerHTML = `<h1 class="home-lede">MLP:FiM пл и тд</h1><div class="home-grid">${blocks}</div>`;
 }
 
 function renderSidebar() {
