@@ -9,7 +9,7 @@ const app = document.getElementById('app');
 const searchLayer = document.getElementById('search-layer');
 const searchInput = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
-const mobileNav = document.getElementById('mobile-nav');
+const sideNav = document.getElementById('side-nav');
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -81,18 +81,36 @@ function sectionOfRoute(route) {
 
 function renderHome() {
   setTitle('MLP:FiM ПЛ');
-  const rows = state.navigation.sections.map(section => {
+  const blocks = state.navigation.sections.map(section => {
     const links = section.kind === 'franchises'
       ? section.items.flatMap(f => f.categories.map(c => ({ title: c.title, href: `/category/${section.id}/${f.id}/${c.id}` })))
       : section.items.map(c => ({ title: c.title, href: `/category/${section.id}/${c.id}` }));
     const count = state.articleIndex.filter(article => article.section === section.id).length;
-    return `<section class="index-row" data-sec="${escapeHtml(section.id)}">
-      <a class="index-title" href="#/section/${escapeHtml(section.id)}">${escapeHtml(section.title)}</a>
-      <div class="index-side"><span class="index-count">${count ? `Материалов: ${count}` : 'Материалов пока нет'}</span>
-      <ul>${links.map(link => `<li><a href="#${escapeHtml(link.href)}">${escapeHtml(link.title)}</a></li>`).join('')}</ul></div>
+    return `<section class="home-block" data-sec="${escapeHtml(section.id)}">
+      <a class="home-title" href="#/section/${escapeHtml(section.id)}">${escapeHtml(section.title)}</a>
+      <p class="home-count">${count ? `Материалов: ${count}` : 'Материалов пока нет'}</p>
+      <div class="chips">${links.map(link => `<a class="chip" href="#${escapeHtml(link.href)}">${escapeHtml(link.title)}</a>`).join('')}</div>
     </section>`;
   }).join('');
-  app.innerHTML = `<p class="lede">Пауэрскейлинг по My Little Pony: ПЛ персонажей со сканами, днищи чужих скейлов, термины и тиры ACFW.</p><div class="index">${rows}</div>`;
+  app.innerHTML = `<h1 class="home-lede">Пауэрскейлинг по My Little Pony: ПЛ со сканами, днищи, термины и тиры ACFW</h1><div class="home-grid">${blocks}</div>`;
+}
+
+function renderSidebar() {
+  sideNav.innerHTML = state.navigation.sections.map(section => {
+    const subs = section.kind === 'franchises'
+      ? section.items.map(f => `<a class="side-link side-franchise" href="#/franchise/${escapeHtml(f.id)}">${escapeHtml(f.title)}</a>${f.categories.map(c => `<a class="side-link side-sub" href="#/category/${escapeHtml(section.id)}/${escapeHtml(f.id)}/${escapeHtml(c.id)}">${escapeHtml(c.title)}</a>`).join('')}`).join('')
+      : section.items.map(c => `<a class="side-link side-sub" href="#/category/${escapeHtml(section.id)}/${escapeHtml(c.id)}">${escapeHtml(c.title)}</a>`).join('');
+    return `<div class="side-group" data-sec="${escapeHtml(section.id)}"><a class="side-link side-head" href="#/section/${escapeHtml(section.id)}">${escapeHtml(section.title)}</a>${subs}</div>`;
+  }).join('');
+}
+
+function updateSidebar(route) {
+  let path = routePath().split('#')[0];
+  if (route.type === 'article') {
+    const m = state.articleIndex.find(item => item.id === route.id);
+    if (m) path = m.franchise ? `/category/${m.section}/${m.franchise}/${m.category}` : `/category/${m.section}/${m.category}`;
+  }
+  sideNav.querySelectorAll('.side-link').forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + path));
 }
 
 function renderSection(sectionId) {
@@ -220,9 +238,10 @@ function renderNotFound() {
 }
 
 async function renderRoute() {
-  mobileNav.hidden = true;
+  document.body.classList.remove('nav-open');
   const route = parseRoute();
   document.body.dataset.sec = sectionOfRoute(route);
+  updateSidebar(route);
   try {
     if (route.type === 'home') renderHome();
     else if (route.type === 'section') renderSection(route.id);
@@ -272,27 +291,27 @@ function openSearch() {
 function closeSearch() { searchLayer.hidden = true; }
 
 function initTheme() {
-  const saved = localStorage.getItem('archive-theme');
-  if (saved === 'light') document.documentElement.dataset.theme = 'light';
+  if (localStorage.getItem('archive-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
   document.getElementById('theme-toggle').addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    if (next === 'light') document.documentElement.dataset.theme = 'light';
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (next === 'dark') document.documentElement.dataset.theme = 'dark';
     else delete document.documentElement.dataset.theme;
     localStorage.setItem('archive-theme', next);
   });
 }
 
 function initInteractions() {
-  document.getElementById('search-open').addEventListener('click', openSearch);
+  document.querySelectorAll('[data-search-open]').forEach(btn => btn.addEventListener('click', () => { document.body.classList.remove('nav-open'); openSearch(); }));
+  document.addEventListener('click', event => { if (event.target.matches('[data-close-nav]')) document.body.classList.remove('nav-open'); });
   document.getElementById('search-close').addEventListener('click', closeSearch);
   searchLayer.addEventListener('click', event => { if (event.target.matches('[data-close-search]')) closeSearch(); });
   searchInput.addEventListener('input', () => showSearchResults(searchInput.value));
   searchInput.addEventListener('keydown', event => {
     if (event.key === 'Enter') searchResults.querySelector('.search-result')?.click();
   });
-  document.getElementById('mobile-menu-toggle').addEventListener('click', () => { mobileNav.hidden = !mobileNav.hidden; });
+  document.getElementById('mobile-menu-toggle').addEventListener('click', () => document.body.classList.toggle('nav-open'));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { closeSearch(); closeLightbox(); mobileNav.hidden = true; }
+    if (event.key === 'Escape') { closeSearch(); closeLightbox(); document.body.classList.remove('nav-open'); }
   });
   app.addEventListener('click', event => {
     const image = event.target.closest('[data-lightbox]');
@@ -323,6 +342,7 @@ async function init() {
     state.navigation = await navigationResponse.json();
     state.articleIndex = await articlesResponse.json();
     buildSearchItems();
+    renderSidebar();
     initTheme();
     initInteractions();
     window.addEventListener('hashchange', renderRoute);
