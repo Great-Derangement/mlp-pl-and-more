@@ -26,5 +26,23 @@
       "уровни сил"
     ],
     "demo": false
+  },
+  {
+    "id": "mlp-cosmology",
+    "title": "Космология MLP",
+    "description": "Материалы о мире снов, метафизике, измерениях, Дискорде и связи MLP с Transformers.",
+    "section": "powerscaling",
+    "franchise": "mlp",
+    "category": "cosmology",
+    "file": "./data/articles/mlp-cosmology.json",
+    "tags": [
+      "mlp",
+      "космология",
+      "мир снов",
+      "дискорд",
+      "измерения",
+      "transformers"
+    ],
+    "demo": false
   }
 ]
